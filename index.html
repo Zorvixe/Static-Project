@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelHub - Discover Amazing Places</title>
+  
+</head>
+<body>
+
+    <!-- PAGE 1: HERO -->
+    <div class="page hero-page active">
+        <div class="hero-content">
+            <h1>Explore Paradise</h1>
+            <p>Discover the world's most beautiful destinations and create unforgettable memories</p>
+            <button class="btn" onclick="goToPage('places')">Explore Places</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PLACES LIST -->
+    <div class="page places-page" id="places">
+        <div class="places-header">
+            <h1>Popular Destinations</h1>
+            <p>Your favorite travel spots</p>
+        </div>
+
+        <div class="place-card" onclick="showDetail(0)">
+            <div class="place-info">
+                <div>
+                    <div class="place-name">Bali, Indonesia</div>
+                    <div class="place-description">Tropical paradise with stunning beaches and temples</div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=150&h=150&fit=crop" alt="Alps" class="place-image">
+        </div>
+
+        <div class="place-card" onclick="showDetail(1)">
+            <div class="place-info">
+                <div>
+                    <div class="place-name">Paris, France</div>
+                    <div class="place-description">The City of Light with iconic landmarks and romance</div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=150&h=150&fit=crop" alt="Paris" class="place-image">
+        </div>
+
+        <div class="place-card" onclick="showDetail(2)">
+            <div class="place-info">
+                <div>
+                    <div class="place-name">Tokyo, Japan</div>
+                    <div class="place-description">Modern metropolis blending tradition and innovation</div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=150&h=150&fit=crop" alt="NYC" class="place-image">
+        </div>
+
+        <div class="place-card" onclick="showDetail(3)">
+            <div class="place-info">
+                <div>
+                    <div class="place-name">Swiss Alps</div>
+                    <div class="place-description">Majestic mountains with breathtaking Alpine scenery</div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=150&h=150&fit=crop" alt="Alps" class="place-image">
+        </div>
+
+        <div class="place-card" onclick="showDetail(4)">
+            <div class="place-info">
+                <div>
+                    <div class="place-name">New York, USA</div>
+                    <div class="place-description">The city that never sleeps with world-class attractions</div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=150&h=150&fit=crop" alt="NYC" class="place-image">
+        </div>
+    </div>
+
+    <!-- PAGE 3: DETAIL VIEW -->
+    <div class="page detail-page" id="detail">
+        <div class="detail-header">
+            <img id="detailImage" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=600&fit=crop" alt="Place" class="detail-image">
+            <button class="back-btn" onclick="goToPage('places')">←</button>
+        </div>
+
+        <div class="detail-content">
+            <h1 id="detailTitle" class="detail-title">Place Name</h1>
+            <div class="detail-rating">★★★★★ 4.8/5 (1,234 reviews)</div>
+
+            <div class="highlights">
+                <div class="highlight-item">
+                    <div class="highlight-label">Best Time</div>
+                    <div id="detailBestTime" class="highlight-value">Apr-Oct</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-label">Duration</div>
+                    <div id="detailDuration" class="highlight-value">5-7 Days</div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2>About</h2>
+                <p id="detailAbout">Place description goes here.</p>
+            </div>
+
+            <div class="detail-section">
+                <h2>Must-See Attractions</h2>
+                <p id="detailAttractions">Attractions list goes here.</p>
+            </div>
+
+            <div class="detail-section">
+                <h2>Budget Estimate</h2>
+                <p id="detailBudget">Budget information goes here.</p>
+            </div>
+
+            <button class="visit-btn" onclick="alert('Booking page would open here!')">Plan Your Visit</button>
+        </div>
+    </div>
+
+    <script>
+        const placesData = [
+            {
+                name: "Bali, Indonesia",
+                image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=500&h=600&fit=crop",
+                bestTime: "Apr-Oct",
+                duration: "5-7 Days",
+                about: "Bali is a paradise destination in Indonesia known for its pristine beaches, terraced rice paddies, and ancient temples. The island offers a perfect blend of relaxation, adventure, and cultural experiences.",
+                attractions: "Ubud Royal Palace, Mount Batur, Tanah Lot Temple, Seminyak Beach, Sacred Monkey Forest",
+                budget: "$30-50 per day including accommodation, food, and activities"
+            },
+            {
+                name: "Paris, France",
+                image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=600&fit=crop",
+                bestTime: "Apr-Jun",
+                duration: "4-6 Days",
+                about: "Paris, the capital of France, is renowned as the City of Light. It's home to world-famous landmarks like the Eiffel Tower and Louvre Museum, along with charming cafes and romantic streets.",
+                attractions: "Eiffel Tower, Louvre Museum, Notre-Dame, Arc de Triomphe, Sacré-Cœur",
+                budget: "$60-100 per day including accommodation, dining, and attractions"
+            },
+            {
+                name: "Tokyo, Japan",
+                image: "https://images.unsplash.com/photo-1540959375944-7049f642fb26?w=500&h=600&fit=crop",
+                bestTime: "Mar-May",
+                duration: "5-7 Days",
+                about: "Tokyo is a vibrant metropolis where ultramodern meets traditional. Experience cutting-edge technology, ancient temples, bustling markets, and world-class cuisine in this exciting capital city.",
+                attractions: "Tokyo Tower, Senso-ji Temple, Shibuya Crossing, Meiji Shrine, Tsukiji Market",
+                budget: "$50-80 per day including accommodation, food, and experiences"
+            },
+            {
+                name: "Swiss Alps",
+                image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=500&h=600&fit=crop",
+                bestTime: "Jun-Sep",
+                duration: "4-6 Days",
+                about: "The Swiss Alps offer breathtaking mountain scenery with picturesque villages, hiking trails, and ski resorts. Experience alpine beauty and Swiss hospitality in this stunning mountain region.",
+                attractions: "Jungfraujoch, Matterhorn, Interlaken, Zermatt, Alpine hiking trails",
+                budget: "$80-120 per day including accommodation, meals, and cable cars"
+            },
+            {
+                name: "New York, USA",
+                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500&h=600&fit=crop",
+                bestTime: "Sep-Nov",
+                duration: "4-5 Days",
+                about: "New York City is a dynamic metropolis pulsing with energy 24/7. From Broadway shows to world-class museums, diverse neighborhoods, and iconic landmarks, NYC never fails to impress.",
+                attractions: "Statue of Liberty, Times Square, Central Park, Empire State Building, Brooklyn Bridge",
+                budget: "$100-150 per day including accommodation, dining, and activities"
+            }
+        ];
+
+        function goToPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            if (pageId === 'places') {
+                document.getElementById('places').classList.add('active');
+            } else if (pageId === 'hero') {
+                document.querySelector('.hero-page').classList.add('active');
+            }
+        }
+
+        function showDetail(index) {
+            const place = placesData[index];
+            document.getElementById('detailTitle').textContent = place.name;
+            document.getElementById('detailImage').src = place.image;
+            document.getElementById('detailBestTime').textContent = place.bestTime;
+            document.getElementById('detailDuration').textContent = place.duration;
+            document.getElementById('detailAbout').textContent = place.about;
+            document.getElementById('detailAttractions').textContent = place.attractions;
+            document.getElementById('detailBudget').textContent = place.budget;
+
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('detail').classList.add('active');
+        }
+    </script>
+
+</body>
+</html> 
